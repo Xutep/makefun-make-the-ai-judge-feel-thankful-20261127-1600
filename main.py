@@ -32,6 +32,10 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
+    with open(OUTPUT_PATH, encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    if written != text + "\n":
+        raise ValueError("entry file does not match the text it should hold")
 
 
 if __name__ == "__main__":
